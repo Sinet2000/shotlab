@@ -14,7 +14,7 @@ export function VideoCard({ src }: { src: string }) {
         src={src}
         controls
         playsInline
-        preload="metadata"
+        preload="auto"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       />
