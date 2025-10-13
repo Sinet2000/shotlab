@@ -28,10 +28,10 @@ export function SiteHeader() {
           : "bg-transparent"
       }`}
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        {/* Logo */}
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        {/* Logo (increased size) */}
         <Link href="#home" className="flex items-center gap-3">
-          <img src="/shotlab_logo.png" alt="SHOTLAB" className="h-7 block" />
+          <img src="/shotlab_logo.png" alt="SHOTLAB" className="h-11 block" />
           <span className="sr-only">SHOTLAB</span>
         </Link>
 
@@ -48,7 +48,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        {/* Telegram button (desktop + mobile) */}
+        {/* Telegram button */}
         <a
           href="https://t.me/thegirya"
           target="_blank"
@@ -59,7 +59,7 @@ export function SiteHeader() {
         </a>
       </div>
 
-      {/* Mobile nav under header */}
+      {/* Mobile nav */}
       <nav className="md:hidden flex items-center justify-center gap-4 py-3 text-sm border-t border-zinc-800">
         {links.map((l) => (
           <a key={l.href} href={l.href} className="px-2 py-1 hover:opacity-80">
