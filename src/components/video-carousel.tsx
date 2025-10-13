@@ -7,7 +7,7 @@ import { useCallback } from "react";
 export function VideoCarousel({
   videos,
 }: {
-  videos: { title?: string; src: string }[];
+  videos: { title?: string; src: string; poster?: string }[];
 }) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: false,
@@ -33,7 +33,7 @@ export function VideoCarousel({
               key={idx}
               className="flex-[0_0_100%] sm:flex-[0_0_50%] lg:flex-[0_0_33.33%]"
             >
-              <VideoCard src={video.src} />
+              <VideoCard src={video.src} poster={video.poster} />
             </div>
           ))}
         </div>

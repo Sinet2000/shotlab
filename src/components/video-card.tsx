@@ -2,7 +2,7 @@
 import { Play } from "lucide-react";
 import { useRef, useState } from "react";
 
-export function VideoCard({ src }: { src: string }) {
+export function VideoCard({ src, poster }: { src: string; poster?: string }) {
   const ref = useRef<HTMLVideoElement | null>(null);
   const [playing, setPlaying] = useState(false);
 
@@ -12,14 +12,14 @@ export function VideoCard({ src }: { src: string }) {
         ref={ref}
         className="w-full aspect-[9/16] object-cover"
         src={src}
+        poster={poster}
         controls
         playsInline
-        preload="auto"
+        preload="metadata"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       />
 
-      {/* Overlay Play Icon */}
       {!playing && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
           <div className="rounded-full bg-black/40 p-3 text-white opacity-0 transition-opacity group-hover:opacity-100">
