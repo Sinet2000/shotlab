@@ -6,69 +6,31 @@ export default function Page() {
   return (
     <>
       {/* HERO */}
-      <section id="home" className="relative overflow-hidden">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-          <div className="flex items-center gap-4">
-            <img src="/shotlab_logo.png" alt="SHOTLAB" className="h-10 block" />
-            <span className="sr-only">SHOTLAB</span>
-          </div>
+      <section
+        id="home"
+        className="relative overflow-hidden text-center flex flex-col items-center justify-center px-4 pt-16 sm:pt-24 pb-6 sm:pb-10"
+      >
+        <p className="max-w-2xl text-lg text-zinc-300 mx-auto">
+          SHOTLAB — це платформа креаторів і продакшн-фахівців, які працюють у
+          різних форматах: AI, 2D та 3D, Reels, TikTok та інші. Тут ви знайдете
+          приклади робіт. Ми перетворюємо ідеї на відео, що запам’ятовуються та
+          працюють на бренд.
+        </p>
 
-          <h1 className="mt-8 text-4xl/tight font-extrabold tracking-tight sm:text-5xl/tight">
-            SHOTLAB — платформа креаторів і продакшн-фахівців
-          </h1>
-
-          <p className="mt-4 max-w-3xl text-lg text-zinc-300">
-            які працюють у різних форматах: AI, 2D та 3D, Reels, TikTok та інші.
-            Тут ви знайдете приклади робіт. Ми перетворюємо ідеї на відео, що
-            запам’ятовуються та працюють на бренд.
-          </p>
-
-          <div className="mt-10 flex flex-wrap gap-4">
-            <a href="#ai" className="group">
-              <Button
-                size="lg"
-                className="relative overflow-hidden bg-yellow-400 text-black font-semibold rounded-xl px-6 py-3 transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(255,238,19,0.5)]"
-              >
-                <span className="relative z-10">AI</span>
-              </Button>
+        <div className="mt-10 flex flex-wrap justify-center gap-4">
+          {[
+            { href: "#ai", label: "AI" },
+            { href: "#threeD", label: "3D графіка" },
+            { href: "#tiktok", label: "TikTok" },
+            { href: "#reels", label: "Reels" },
+            { href: "#common", label: "2D відео" },
+          ].map((btn) => (
+            <a key={btn.href} href={btn.href} className="group">
+              <button className="relative overflow-hidden bg-yellow-400 text-black font-semibold rounded-xl px-6 py-3 transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(255,238,19,0.5)]">
+                {btn.label}
+              </button>
             </a>
-
-            <a href="#threeD" className="group">
-              <Button
-                size="lg"
-                className="relative overflow-hidden bg-zinc-800 text-white border border-zinc-600 rounded-xl px-6 py-3 transition-all duration-300 group-hover:bg-zinc-700 group-hover:scale-105"
-              >
-                <span className="relative z-10">3D графіка</span>
-              </Button>
-            </a>
-
-            <a href="#tiktok" className="group">
-              <Button
-                size="lg"
-                className="relative overflow-hidden bg-transparent border border-zinc-700 text-zinc-200 rounded-xl px-6 py-3 transition-all duration-300 hover:bg-zinc-800 hover:scale-105"
-              >
-                TikTok
-              </Button>
-            </a>
-
-            <a href="#reels" className="group">
-              <Button
-                size="lg"
-                className="relative overflow-hidden bg-transparent border border-zinc-700 text-zinc-200 rounded-xl px-6 py-3 transition-all duration-300 hover:bg-zinc-800 hover:scale-105"
-              >
-                Reels
-              </Button>
-            </a>
-
-            <a href="#common" className="group">
-              <Button
-                size="lg"
-                className="relative overflow-hidden bg-transparent text-zinc-400 rounded-xl px-6 py-3 transition-all duration-300 hover:text-white hover:bg-zinc-800 hover:scale-105"
-              >
-                2D відео
-              </Button>
-            </a>
-          </div>
+          ))}
         </div>
       </section>
 
@@ -257,7 +219,7 @@ export default function Page() {
       </Section>
 
       {/* Common */}
-      <Section id="common" title="2D відео (з розділу Common)">
+      <Section id="common" title="2D відео">
         <VideoCarousel
           videos={[
             {

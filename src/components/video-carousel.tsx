@@ -7,7 +7,7 @@ import { useCallback } from "react";
 export function VideoCarousel({
   videos,
 }: {
-  videos: { title: string; src: string }[];
+  videos: { title?: string; src: string }[];
 }) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: false,
@@ -42,15 +42,15 @@ export function VideoCarousel({
       {/* arrows */}
       <button
         onClick={scrollPrev}
-        className="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-black/40 p-2 rounded-full hover:bg-black/60"
+        className="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-yellow-400 text-black p-3 rounded-full shadow-md hover:scale-105 transition-transform"
       >
-        <ChevronLeft className="h-5 w-5 text-white" />
+        <ChevronLeft className="h-5 w-5" />
       </button>
       <button
         onClick={scrollNext}
-        className="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-black/40 p-2 rounded-full hover:bg-black/60"
+        className="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-yellow-400 text-black p-3 rounded-full shadow-md hover:scale-105 transition-transform"
       >
-        <ChevronRight className="h-5 w-5 text-white" />
+        <ChevronRight className="h-5 w-5" />
       </button>
     </div>
   );
