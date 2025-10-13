@@ -1,103 +1,166 @@
-import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Section } from "@/components/section";
+import { VideoCard } from "@/components/video-card";
 
-export default function Home() {
+export default function Page() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+    <>
+      {/* HERO */}
+      <section id="home" className="relative overflow-hidden">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+          <div className="flex items-center gap-4">
+            {/* Auto-switching logo (light/dark) */}
+            <img
+              src="/shotlab_logo.png"
+              alt="SHOTLAB"
+              className="h-10 dark:hidden"
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+            <img
+              src="/shotlab_logo-dark.png"
+              alt="SHOTLAB"
+              className="h-10 hidden dark:block"
+            />
+            <span className="sr-only">SHOTLAB</span>
+          </div>
+
+          <h1 className="mt-8 text-4xl/tight font-extrabold tracking-tight sm:text-5xl/tight">
+            SHOTLAB — платформа креаторів і продакшн‑фахівців
+          </h1>
+          <p className="mt-4 max-w-3xl text-lg text-zinc-600 dark:text-zinc-300">
+            які працюють у різних форматах: AI, 2D та 3D, Reels, TikTok та інші.
+            Тут ви знайдете приклади робіт. Ми перетворюємо ідеї на відео, що
+            запам’ятовуються та працюють на бренд.
+          </p>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#ai">
+              <Button size="lg">AI</Button>
+            </a>
+            <a href="#threeD">
+              <Button size="lg" variant="secondary">
+                3D графіка
+              </Button>
+            </a>
+            <a href="#tiktok">
+              <Button size="lg" variant="outline">
+                TikTok
+              </Button>
+            </a>
+            <a href="#reels">
+              <Button size="lg" variant="outline">
+                Reels
+              </Button>
+            </a>
+            <a href="#common">
+              <Button size="lg" variant="ghost">
+                2D відео
+              </Button>
+            </a>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+      </section>
+
+      {/* AI */}
+      <Section id="ai" title="AI">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* 👉 Replace src with your actual public paths, e.g. /videos/ai/clip-1-compressed.mp4 */}
+          <VideoCard
+            title="AI Reel #1"
+            src="/videos/ai/video-1-compressed.mp4"
+            poster="/videos/ai/poster-1.jpg"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
+          <VideoCard
+            title="AI Reel #2"
+            src="/videos/ai/video-7-compressed.mp4"
+            poster="/videos/ai/poster-2.jpg"
           />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
+          <VideoCard
+            title="AI Reel #3"
+            src="/videos/ai/video-10-compressed.mp4"
+            poster="/videos/ai/poster-3.jpg"
           />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        </div>
+      </Section>
+
+      {/* 3D */}
+      <Section id="threeD" title="3D графіка">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <VideoCard
+            title="3D Shot #1"
+            src="/videos/3D/animation-meets-attention.mp4"
+            poster="/videos/3D/poster-1.jpg"
+          />
+          <VideoCard
+            title="3D Shot #2"
+            src="/videos/3D/EVA-animation.mp4"
+            poster="/videos/3D/poster-2.jpg"
+          />
+          <VideoCard
+            title="3D Shot #3"
+            src="/videos/3D/new-animation-level.mp4"
+            poster="/videos/3D/poster-3.jpg"
+          />
+        </div>
+      </Section>
+
+      {/* TikTok */}
+      <Section id="tiktok" title="TikTok">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <VideoCard
+            title="TikTok #1"
+            src="/videos/tik-tok/Fake-situation-compressed.mp4"
+            poster="/videos/tik-tok/poster-1.jpg"
+          />
+          <VideoCard
+            title="TikTok #2"
+            src="/videos/tik-tok/intellectual-show-compressed.mp4"
+            poster="/videos/tik-tok/poster-2.jpg"
+          />
+          <VideoCard
+            title="TikTok #3"
+            src="/videos/tik-tok/labelle-2-compressed.mp4"
+            poster="/videos/tik-tok/poster-3.jpg"
+          />
+        </div>
+      </Section>
+
+      {/* Reels */}
+      <Section id="reels" title="Reels">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <VideoCard
+            title="Reel #1"
+            src="/videos/reels/IMG_1454-compressed.mp4"
+            poster="/videos/reels/poster-1.jpg"
+          />
+          <VideoCard
+            title="Reel #2"
+            src="/videos/reels/IMG_9113-compressed.mp4"
+            poster="/videos/reels/poster-2.jpg"
+          />
+          <VideoCard
+            title="Reel #3"
+            src="/videos/reels/IMG_9151-compressed.mp4"
+            poster="/videos/reels/poster-3.jpg"
+          />
+        </div>
+      </Section>
+
+      {/* 2D (Common) */}
+      <Section id="common" title="2D відео (з розділу Common)">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <VideoCard
+            title="2D #1"
+            src="/videos/common/Final_01-compressed.mp4"
+            poster="/videos/common/poster-1.jpg"
+          />
+          <VideoCard
+            title="2D #2"
+            src="/videos/common/we-created-product-compressed.mp4"
+            poster="/videos/common/poster-2.jpg"
+          />
+        </div>
+      </Section>
+    </>
   );
 }

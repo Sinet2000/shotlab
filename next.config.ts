@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Build to ./out for static hosting
+  output: "export",
+  // Avoid next/image optimization since we're static
+  images: { unoptimized: true },
 };
-
 export default nextConfig;
