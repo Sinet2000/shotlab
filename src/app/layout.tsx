@@ -25,8 +25,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="uk" className="scroll-smooth" suppressHydrationWarning>
-      <body className="bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
+    <html lang="uk" className="scroll-smooth dark" suppressHydrationWarning>
+      <body className="bg-zinc-950 text-zinc-100 antialiased">
         <div className="min-h-dvh flex flex-col">
           <SiteHeader />
           <main className="flex-1">{children}</main>

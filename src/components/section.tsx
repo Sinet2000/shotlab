@@ -18,10 +18,7 @@ export function Section({
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
             {title}
           </h2>
-          <a
-            href="#home"
-            className="text-xs text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-200"
-          >
+          <a href="#home" className="text-xs text-zinc-500 hover:text-zinc-200">
             До початку
           </a>
         </div>
